@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+@theme {
+  /* Buunni wholesale — warm editorial, Ethiopian coffee heritage */
+  --color-cream: #f4ecdd;
+  --color-paper: #fbf7ee;
+  --color-espresso: #271a10;
+  --color-bark: #4a3726;
+  /* Primary accent: Buunni's signature gold/amber (matches buunnicoffee.com) */
+  --color-amber: #e0920f;
+  --color-amber-dark: #c47a08;
+  /* Secondary accent, used sparingly */
+  --color-clay: #bc5239;
+  --color-clay-dark: #9c3f29;
+  --color-olive: #66724f;
+  --color-gold: #c8964a;
+  /* Purple, used as scattered background tints and accents across both portals */
+  --color-plum: #6e5aa0;
+  --color-plum-dark: #574689;
+  --color-lilac: #f0ebf8;
+  --color-lilac-line: #ddd2ec;
+  --color-line: #e4d7c0;
+  --color-line-strong: #d6c4a6;
+  --color-muted: #8b7960;
+
+  /* Display: Adobe Jenson Pro (Adobe Fonts), falling back to Fraunces until
+     the Adobe Fonts kit <link> is added in app/layout.tsx. */
+  --font-display: "adobe-jenson-pro", var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-card: 14px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  /* Subtle paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Numerals that should align in tables / ledgers */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Thin uppercase eyebrow labels */
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-paper);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
